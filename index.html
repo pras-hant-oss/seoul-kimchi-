@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seoul Kimchi | Authentic Korean Restaurant Manchester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e; --secondary: #16213e; --accent: #e94560;
+            --gold: #d4a574; --gold-light: #e8c9a0; --cream: #faf8f5;
+            --cream-dark: #f0ebe3; --text: #2c2c2c; --text-light: #6b6b6b;
+            --glass: rgba(255,255,255,0.08); --glass-border: rgba(255,255,255,0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+        /* HERO */
+        .hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #16213e 100%); }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920&q=80') center/cover; opacity: 0.15; filter: blur(2px); }
+        .hero-particles { position: absolute; inset: 0; overflow: hidden; }
+        .particle { position: absolute; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0.4; animation: float-particle 15s infinite ease-in-out; }
+        @keyframes float-particle { 0%,100% { transform: translateY(0) translateX(0); opacity: 0.4; } 25% { transform: translateY(-100px) translateX(50px); opacity: 0.8; } 50% { transform: translateY(-50px) translateX(-30px); opacity: 0.3; } 75% { transform: translateY(-150px) translateX(20px); opacity: 0.6; } }
+        .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.5rem; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 50px; color: var(--gold-light); font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; backdrop-filter: blur(10px); margin-bottom: 2rem; animation: fadeInDown 1s ease-out; }
+        .hero-badge i { color: #ffd700; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 1rem; text-shadow: 0 10px 40px rgba(0,0,0,0.3); animation: fadeInUp 1s ease-out 0.2s both; }
+        .hero-title span { display: block; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.8rem); color: rgba(255,255,255,0.7); font-weight: 300; font-style: italic; margin-bottom: 2.5rem; animation: fadeInUp 1s ease-out 0.4s both; }
+        .hero-stats { display: flex; justify-content: center; gap: 3rem; margin-bottom: 2.5rem; animation: fadeInUp 1s ease-out 0.6s both; flex-wrap: wrap; }
+        .stat-item { text-align: center; }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 2px; margin-top: 0.3rem; }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease-out 0.8s both; }
+        .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 2.5rem; border-radius: 50px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); cursor: pointer; border: none; letter-spacing: 0.5px; }
+        .btn-primary { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: var(--primary); box-shadow: 0 10px 40px rgba(212,165,116,0.3); }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 20px 60px rgba(212,165,116,0.4); }
+        .btn-secondary { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+        /* 3D Cards */
+        .hero-3d-cards { position: absolute; bottom: -80px; left: 50%; transform: translateX(-50%); display: flex; gap: 2rem; z-index: 3; perspective: 1000px; }
+        .float-card { width: 280px; background: rgba(255,255,255,0.95); border-radius: 20px; overflow: hidden; box-shadow: 0 25px 80px rgba(0,0,0,0.15); transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); animation: float-card 6s ease-in-out infinite; }
+        .float-card:nth-child(2) { animation-delay: -2s; }
+        .float-card:nth-child(3) { animation-delay: -4s; }
+        .float-card:hover { transform: translateY(-15px) rotateX(5deg) rotateY(-5deg); }
+        .float-card img { width: 100%; height: 160px; object-fit: cover; }
+        .float-card-body { padding: 1.2rem; }
+        .float-card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
+        .float-card-price { color: var(--accent); font-weight: 700; font-size: 1rem; }
+        @keyframes float-card { 0%,100% { transform: translateY(0) rotateX(0); } 50% { transform: translateY(-20px) rotateX(2deg); } }
+
+        /* NAV */
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; }
+        .nav.scrolled { background: rgba(26,26,46,0.95); backdrop-filter: blur(20px); box-shadow: 0 10px 40px rgba(0,0,0,0.1); padding: 0.8rem 3rem; }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s ease; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { padding: 0.6rem 1.5rem; background: var(--gold); color: var(--primary); border-radius: 50px; font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: all 0.3s ease; }
+        .nav-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; position: relative; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+        .section-label { display: inline-block; padding: 0.4rem 1.2rem; background: linear-gradient(135deg, rgba(212,165,116,0.15) 0%, rgba(212,165,116,0.05) 100%); border: 1px solid rgba(212,165,116,0.3); border-radius: 50px; color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; color: var(--primary); margin-bottom: 1rem; line-height: 1.2; }
+        .section-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text-light); font-weight: 400; line-height: 1.7; }
+
+        /* ABOUT */
+        .about { background: var(--cream); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; margin: 0 auto; align-items: center; }
+        .about-images { position: relative; }
+        .about-img-main { width: 100%; border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.15); transform: perspective(1000px) rotateY(-5deg); transition: transform 0.6s ease; }
+        .about-img-main:hover { transform: perspective(1000px) rotateY(0deg); }
+        .about-img-float { position: absolute; width: 200px; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); bottom: -40px; right: -30px; border: 5px solid var(--cream); animation: float-gentle 4s ease-in-out infinite; }
+        @keyframes float-gentle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .about-text h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .about-text p { color: var(--text-light); line-height: 1.9; margin-bottom: 1.5rem; font-size: 1.05rem; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+        .about-feature { display: flex; align-items: flex-start; gap: 1rem; }
+        .about-feature i { width: 45px; height: 45px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; flex-shrink: 0; }
+        .about-feature h4 { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.2rem; }
+        .about-feature p { font-size: 0.85rem; color: var(--text-light); margin: 0; }
+
+        /* MENU */
+        .menu { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%); }
+        .menu-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .menu-tab { padding: 0.8rem 1.8rem; background: transparent; border: 2px solid rgba(212,165,116,0.3); border-radius: 50px; color: var(--text-light); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease; font-family: 'Inter', sans-serif; }
+        .menu-tab.active, .menu-tab:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .menu-item { background: #fff; border-radius: 20px; padding: 1.5rem; display: flex; gap: 1.2rem; align-items: center; box-shadow: 0 5px 30px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.4,0,0.2,1); cursor: pointer; border: 1px solid transparent; }
+        .menu-item:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.1); border-color: rgba(212,165,116,0.3); }
+        .menu-item-img { width: 90px; height: 90px; border-radius: 15px; object-fit: cover; flex-shrink: 0; }
+        .menu-item-info { flex: 1; }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+        .menu-item-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+        .menu-item-price { font-weight: 700; color: var(--accent); font-size: 1.1rem; white-space: nowrap; }
+        .menu-item-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; }
+        .menu-item-tags { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+        .tag { padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tag-halal { background: #e8f5e9; color: #2e7d32; }
+        .tag-veg { background: #fff3e0; color: #e65100; }
+        .tag-vegan { background: #fce4ec; color: #c2185b; }
+        .tag-popular { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: #fff; }
+
+        /* GALLERY */
+        .gallery { background: var(--primary); color: #fff; overflow: hidden; }
+        .gallery .section-title { color: #fff; }
+        .gallery .section-desc { color: rgba(255,255,255,0.6); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1400px; margin: 0 auto; }
+        .gallery-item { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.15); }
+        .gallery-item-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.4s ease; }
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+        .gallery-item-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+        .gallery-item-price { color: var(--gold); font-weight: 600; }
+        .gallery-item.featured { grid-column: span 2; grid-row: span 2; }
+
+        /* REVIEWS */
+        .reviews { background: var(--cream); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .review-card { background: #fff; border-radius: 24px; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.06); transition: all 0.4s ease; position: relative; }
+        .review-card::before { content: '"'; position: absolute; top: 1rem; right: 2rem; font-family: 'Playfair Display', serif; font-size: 6rem; color: var(--gold); opacity: 0.2; line-height: 1; }
+        .review-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(0,0,0,0.1); }
+        .review-stars { color: #ffd700; font-size: 1rem; margin-bottom: 1rem; }
+        .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+        .review-author { display: flex; align-items: center; gap: 1rem; }
+        .review-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.2rem; }
+        .review-author-info h4 { font-size: 1rem; font-weight: 600; color: var(--primary); }
+        .review-author-info p { font-size: 0.85rem; color: var(--text-light); }
+
+        /* INFO */
+        .info { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: #fff; position: relative; overflow: hidden; }
+        .info::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,165,116,0.1) 0%, transparent 70%); border-radius: 50%; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .info-card { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2.5rem; }
+        .info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.8rem; }
+        .info-card h3 i { color: var(--gold); }
+        .info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .info-item i { width: 45px; height: 45px; background: rgba(212,165,116,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem; flex-shrink: 0; }
+        .info-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--gold-light); }
+        .info-item p { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+        .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        .hour-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .hour-row span:first-child { color: rgba(255,255,255,0.6); }
+        .hour-row span:last-child { font-weight: 600; color: var(--gold-light); }
+        .info-social { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-btn { width: 50px; height: 50px; border-radius: 15px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; transition: all 0.3s ease; text-decoration: none; }
+        .social-btn:hover { background: var(--gold); color: var(--primary); transform: translateY(-3px); }
+
+        /* FOOTER */
+        .footer { background: #0a0a1a; color: rgba(255,255,255,0.5); padding: 3rem 2rem; text-align: center; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+        .footer-logo span { color: var(--gold); }
+        .footer p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) { .about-grid, .info-grid { grid-template-columns: 1fr; } .reviews-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: repeat(2, 1fr); } .gallery-item.featured { grid-column: span 2; grid-row: span 1; } .hero-3d-cards { display: none; } }
+        @media (max-width: 768px) { .nav-links, .nav-cta { display: none; } .mobile-menu-btn { display: block; } .nav { padding: 1rem 1.5rem; } .hero-stats { gap: 1.5rem; } .about-features { grid-template-columns: 1fr; } .menu-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery-item.featured { grid-column: span 2; } section { padding: 4rem 1.5rem; } .info-card { padding: 1.5rem; } }
+        @media (max-width: 480px) { .hero-title { font-size: 2.5rem; } .stat-number { font-size: 1.8rem; } .gallery-grid { grid-template-columns: 1fr; } .gallery-item.featured { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="navbar">
+        <a href="#" class="nav-logo">
+            <i class="fas fa-utensils"></i>
+            Seoul <span>Kimchi</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="tel:07745527603" class="nav-cta">
+            <i class="fas fa-phone"></i> Book Now
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                4.6 Rating - 996+ Reviews - Manchester's Hidden Gem
+            </div>
+            <h1 class="hero-title">
+                Seoul <span>Kimchi</span>
+            </h1>
+            <p class="hero-subtitle">Authentic Korean Home Cooking in the Heart of Manchester</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">£10-20</div>
+                    <div class="stat-label">Per Person</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">996+</div>
+                    <div class="stat-label">Happy Guests</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.6</div>
+                    <div class="stat-label">Star Rating</div>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#menu" class="btn btn-primary">
+                    <i class="fas fa-book-open"></i> View Menu
+                </a>
+                <a href="tel:07745527603" class="btn btn-secondary">
+                    <i class="fas fa-phone"></i> 07745 527603
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-3d-cards">
+            <div class="float-card">
+                <img src="https://images.unsplash.com/photo-1553163147-621957516919?w=400&q=80" alt="Bibimbap">
+                <div class="float-card-body">
+                    <div class="float-card-title">Bibimbap Beef</div>
+                    <div class="float-card-price">£12.50</div>
+                </div>
+            </div>
+            <div class="float-card">
+                <img src="https://images.unsplash.com/photo-1583224964978-2257b96070d3?w=400&q=80" alt="Bulgogi">
+                <div class="float-card-body">
+                    <div class="float-card-title">Bulgogi BBQ</div>
+                    <div class="float-card-price">£13.90</div>
+                </div>
+            </div>
+            <div class="float-card">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Kimchi Stew">
+                <div class="float-card-body">
+                    <div class="float-card-title">Kimchi Stew</div>
+                    <div class="float-card-price">£13.50</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="section-header reveal">
+            <span class="section-label">Our Story</span>
+            <h2 class="section-title">A Family Kitchen Since Day One</h2>
+            <p class="section-desc">Casual, cosy eatery with counter seating for traditional Korean dishes, including vegetarian fare. Run by halmeoni (grandma) with a warm smile and authentic recipes passed down through generations.</p>
+        </div>
+        <div class="about-grid reveal">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Korean Restaurant Interior" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=400&q=80" alt="Korean Food" class="about-img-float">
+            </div>
+            <div class="about-text">
+                <h3>Authentic Korean Home Cooking</h3>
+                <p>Seoul Kimchi is Manchester's best-kept secret - a small, intimate restaurant where halmeoni (grandma) welcomes every guest like family. Our counter seating puts you right next to the kitchen, where you can watch the magic happen.</p>
+                <p>Every dish is made with love, using traditional recipes and the freshest ingredients. From our signature Bibimbap to our comforting Ginseng Chicken Soup, we bring the true taste of Seoul to Manchester.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h4>Vegetarian Options</h4>
+                            <p>Wide range of veg & vegan dishes</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <h4>Halal Certified</h4>
+                            <p>All meat is halal</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-mug-hot"></i>
+                        <div>
+                            <h4>Great Tea Selection</h4>
+                            <p>Green, ginger, citron & more</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-wheelchair"></i>
+                        <div>
+                            <h4>Accessible</h4>
+                            <p>Wheelchair-friendly seating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu" id="menu">
+        <div class="section-header reveal">
+            <span class="section-label">Our Menu</span>
+            <h2 class="section-title">Traditional Korean Flavours</h2>
+            <p class="section-desc">From sizzling BBQ to comforting stews, every dish is crafted with authentic Korean ingredients and techniques.</p>
+        </div>
+
+        <div class="menu-tabs reveal">
+            <button class="menu-tab active" onclick="filterMenu('all')">All</button>
+            <button class="menu-tab" onclick="filterMenu('korean')">Korean Favourites</button>
+            <button class="menu-tab" onclick="filterMenu('rice')">Rice Bowls</button>
+            <button class="menu-tab" onclick="filterMenu('bento')">Bento Box</button>
+            <button class="menu-tab" onclick="filterMenu('soup')">Soup & Stew</button>
+            <button class="menu-tab" onclick="filterMenu('noodles')">Noodles</button>
+            <button class="menu-tab" onclick="filterMenu('snacks')">Snacks</button>
+            <button class="menu-tab" onclick="filterMenu('drinks')">Drinks</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+
+            <!-- Korean Favourites -->
+            <div class="menu-item" data-category="korean">
+                <img src="https://images.unsplash.com/photo-1553163147-621957516919?w=200&q=80" alt="Bibimbap" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Bibimbap</span>
+                        <span class="menu-item-price">£12.50</span>
+                    </div>
+                    <p class="menu-item-desc">Stone bowl with mixed rice, vegetables, egg & gochujang sauce</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="korean">
+                <img src="https://images.unsplash.com/photo-1583224964978-2257b96070d3?w=200&q=80" alt="Bulgogi" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Bulgogi (Ribs)</span>
+                        <span class="menu-item-price">£14.90</span>
+                    </div>
+                    <p class="menu-item-desc">Grilled short ribs marinated in sweet soy sauce</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="korean">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=200&q=80" alt="Duruchugi" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Duruchugi (Tofu Pork)</span>
+                        <span class="menu-item-price">£13.50</span>
+                    </div>
+                    <p class="menu-item-desc">Spicy braised pork with silky tofu</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="korean">
+                <img src="https://images.unsplash.com/photo-1626804475297-411dbe6314c3?w=200&q=80" alt="Sweet & Spicy Chicken" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Korean Sweet & Spicy Chicken</span>
+                        <span class="menu-item-price">£13.50</span>
+                    </div>
+                    <p class="menu-item-desc">Deep fried chicken in signature sweet & spicy glaze</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Rice Bowls -->
+            <div class="menu-item" data-category="rice">
+                <img src="https://images.unsplash.com/photo-1553163147-621957516919?w=200&q=80" alt="Bibimbap" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Bibimbap Stone Bowl</span>
+                        <span class="menu-item-price">£12.50</span>
+                    </div>
+                    <p class="menu-item-desc">Beef, chicken, prawn, vegan or veg options available</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="rice">
+                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=200&q=80" alt="Kimchi Fried Rice" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Kimchi Fried Rice</span>
+                        <span class="menu-item-price">£12.50</span>
+                    </div>
+                    <p class="menu-item-desc">Wok-fried rice with aged kimchi & your choice of protein</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="rice">
+                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=200&q=80" alt="Spicy Fried Rice" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Spicy Fried Rice</span>
+                        <span class="menu-item-price">£12.50</span>
+                    </div>
+                    <p class="menu-item-desc">Chicken, pork, prawn, squid, beef or veg options</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="rice">
+                <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=200&q=80" alt="Donburi" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Donburi</span>
+                        <span class="menu-item-price">£13.90</span>
+                    </div>
+                    <p class="menu-item-desc">Squid donburi with sweet soy glaze over steamed rice</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Bento Box -->
+            <div class="menu-item" data-category="bento">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=200&q=80" alt="Katsu Bento" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Katsu Bento</span>
+                        <span class="menu-item-price">£13.50</span>
+                    </div>
+                    <p class="menu-item-desc">Chicken or pork katsu with rice, salad & pickles</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="bento">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=200&q=80" alt="Teriyaki Bento" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Teriyaki Bento</span>
+                        <span class="menu-item-price">£13.50</span>
+                    </div>
+                    <p class="menu-item-desc">Chicken, salmon with teriyaki glaze & sides</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="bento">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=200&q=80" alt="Korean Bento" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Korean Bento</span>
+                        <span class="menu-item-price">£14.50</span>
+                    </div>
+                    <p class="menu-item-desc">Ribs, BBQ, gyoza, fritter with rice & banchan</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="bento">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=200&q=80" alt="Vegetarian Bento" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Vegetarian Bento</span>
+                        <span class="menu-item-price">£12.90</span>
+                    </div>
+                    <p class="menu-item-desc">Tofu, salad, gyoza, fritter with rice & banchan</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-veg">Veg</span>
+                        <span class="tag tag-vegan">Vegan</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Soup & Stew -->
+            <div class="menu-item" data-category="soup">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80" alt="Spicy Tofu Soup" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Spicy Tofu Soup</span>
+                        <span class="menu-item-price">£12.90</span>
+                    </div>
+                    <p class="menu-item-desc">Kimchi, chicken, seafood, beef, tuna or pork options</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="soup">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80" alt="Kimchi Stew" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Kimchi Stew</span>
+                        <span class="menu-item-price">£13.50</span>
+                    </div>
+                    <p class="menu-item-desc">Aged kimchi stew with pork & tofu</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="soup">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80" alt="Ginseng Chicken" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Ginseng Chicken Soup</span>
+                        <span class="menu-item-price">£13.90 / £24.50</span>
+                    </div>
+                    <p class="menu-item-desc">Whole young chicken stuffed with ginseng, rice & herbs</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="soup">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80" alt="Spicy Chicken" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Spicy Chicken Soup</span>
+                        <span class="menu-item-price">£12.90</span>
+                    </div>
+                    <p class="menu-item-desc">Tender chicken in fiery Korean chilli broth</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Noodles -->
+            <div class="menu-item" data-category="noodles">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=200&q=80" alt="Yaki Udon" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Yaki Udon</span>
+                        <span class="menu-item-price">£11.90</span>
+                    </div>
+                    <p class="menu-item-desc">Thick udon noodles stir-fried with prawn, pork or chicken</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="noodles">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=200&q=80" alt="Yaki Soba" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Yaki Soba</span>
+                        <span class="menu-item-price">£11.90</span>
+                    </div>
+                    <p class="menu-item-desc">Buckwheat soba noodles with chicken or veg</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                        <span class="tag tag-veg">Veg</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="noodles">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=200&q=80" alt="Stir-fry Noodles" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Stir-fry Noodles</span>
+                        <span class="menu-item-price">£11.90</span>
+                    </div>
+                    <p class="menu-item-desc">Veg or vegan (udon only) with fresh vegetables</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-veg">Veg</span>
+                        <span class="tag tag-vegan">Vegan</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Snacks -->
+            <div class="menu-item" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=200&q=80" alt="Jeon" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Jeon (Korean Pancake)</span>
+                        <span class="menu-item-price">£9.50</span>
+                    </div>
+                    <p class="menu-item-desc">Seafood, kimchi, veg or mixed savoury pancake</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-popular">Popular</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=200&q=80" alt="Gyoza" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Gyoza (4 pcs)</span>
+                        <span class="menu-item-price">£6.90</span>
+                    </div>
+                    <p class="menu-item-desc">Hand-made dumplings: kimchi & beef, chicken, pork, prawn, veg</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                        <span class="tag tag-veg">Veg</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1626804475297-411dbe6314c3?w=200&q=80" alt="Tokbokki" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Tokbokki</span>
+                        <span class="menu-item-price">£9.50 - £11.50</span>
+                    </div>
+                    <p class="menu-item-desc">Spicy rice cake: veg, seafood or cheese options</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-veg">Veg</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=200&q=80" alt="Japchae" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Japchae</span>
+                        <span class="menu-item-price">£9.50</span>
+                    </div>
+                    <p class="menu-item-desc">Sweet potato vermicelli with veg or beef</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-veg">Veg</span>
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1626804475297-411dbe6314c3?w=200&q=80" alt="Kanpungi" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Kanpungi</span>
+                        <span class="menu-item-price">£11.90</span>
+                    </div>
+                    <p class="menu-item-desc">Spicy & sour chicken - a Korean classic</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-halal">Halal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-category="snacks">
+                <img src="https://images.unsplash.com/photo-1583224964978-2257b96070d3?w=200&q=80" alt="Kimchi" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Kimchi (Side)</span>
+                        <span class="menu-item-price">£3.50 / £4.50</span>
+                    </div>
+                    <p class="menu-item-desc">100g or 200g of our house-made aged kimchi</p>
+                    <div class="menu-item-tags">
+                        <span class="tag tag-veg">Veg</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Drinks -->
+            <div class="menu-item" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=200&q=80" alt="Cold Drinks" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Mango / Watermelon / Plum Soda</span>
+                        <span class="menu-item-price">£2.50</span>
+                    </div>
+                    <p class="menu-item-desc">Refreshing Korean fruit sodas</p>
+                </div>
+            </div>
+            <div class="menu-item" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=200&q=80" alt="Crushed Pear" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Crushed Pear / Milk / Green Grape Soda</span>
+                        <span class="menu-item-price">£2.50</span>
+                    </div>
+                    <p class="menu-item-desc">Sweet and refreshing</p>
+                </div>
+            </div>
+            <div class="menu-item" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=200&q=80" alt="Soft Drinks" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Coke / Diet Coke / Fanta / Sprite</span>
+                        <span class="menu-item-price">£2.20</span>
+                    </div>
+                    <p class="menu-item-desc">Classic soft drinks</p>
+                </div>
+            </div>
+            <div class="menu-item" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=200&q=80" alt="Aloe Vera" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Aloe Vera Drink</span>
+                        <span class="menu-item-price">£3.50</span>
+                    </div>
+                    <p class="menu-item-desc">Korean aloe vera juice with pulp</p>
+                </div>
+            </div>
+            <div class="menu-item" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&q=80" alt="Hot Drinks" class="menu-item-img">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Green / Ginger / Dongkle / Citron Tea</span>
+                        <span class="menu-item-price">£2.50</span>
+                    </div>
+                    <p class="menu-item-desc">Traditional Korean hot teas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <span class="section-label">Gallery</span>
+            <h2 class="section-title">Our Signature Dishes</h2>
+            <p class="section-desc">A visual journey through our most loved creations, crafted with passion and tradition.</p>
+        </div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item featured">
+                <img src="https://images.unsplash.com/photo-1553163147-621957516919?w=600&q=80" alt="Bibimbap Beef Bulgogi">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Bibimbap Beef Bulgogi</div>
+                    <div class="gallery-item-price">£12.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Duruchugi Tofu Pork">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Duruchugi Tofu Pork</div>
+                    <div class="gallery-item-price">£13.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&q=80" alt="Ginseng Chicken">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Ginseng Chicken</div>
+                    <div class="gallery-item-price">£13.90</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&q=80" alt="Teriyaki Bento">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Teriyaki Bento</div>
+                    <div class="gallery-item-price">£13.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80" alt="Kimchi Fried Rice">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Kimchi Fried Rice</div>
+                    <div class="gallery-item-price">£12.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1583224964978-2257b96070d3?w=400&q=80" alt="Bulgogi BBQ">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Bulgogi BBQ</div>
+                    <div class="gallery-item-price">£14.90</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&q=80" alt="Seafood Jeon">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Seafood Jeon</div>
+                    <div class="gallery-item-price">£9.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1626804475297-411dbe6314c3?w=400&q=80" alt="Kimchi Pancake">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Kimchi Pancake</div>
+                    <div class="gallery-item-price">£9.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1626804475297-411dbe6314c3?w=400&q=80" alt="Sweet & Spicy Chicken">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Sweet & Spicy Chicken</div>
+                    <div class="gallery-item-price">£13.50</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&q=80" alt="Bulgogi Set">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Bulgogi Set</div>
+                    <div class="gallery-item-price">£14.90</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=400&q=80" alt="Yaki Udon">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Yaki Udon</div>
+                    <div class="gallery-item-price">£11.90</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&q=80" alt="Seafood Pancake">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-title">Seafood Pancake</div>
+                    <div class="gallery-item-price">£9.50</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews" id="reviews">
+        <div class="section-header reveal">
+            <span class="section-label">Testimonials</span>
+            <h2 class="section-title">What Our Guests Say</h2>
+            <p class="section-desc">Real reviews from real diners who have experienced the warmth of Seoul Kimchi.</p>
+        </div>
+        <div class="reviews-grid reveal">
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">This place is small, but food is EXCELLENT. My husband and I used to come here when we were only dating, and now we come here with our kids and we all love it. I would definitely recommend this place to anyone who enjoys Korean home made good quality food. Prices are also very good. 100% recommend!</p>
+                <div class="review-author">
+                    <div class="review-avatar">IK</div>
+                    <div class="review-author-info">
+                        <h4>Ieva Kuliesiute</h4>
+                        <p>Local Guide - 11 reviews</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">We were warmly welcomed by halmeoni (grandma) with a lovely smile as soon as we arrived, which made the experience even more special. The prices are very reasonable, and most dishes come with rice included - great value for money.</p>
+                <div class="review-author">
+                    <div class="review-avatar">K</div>
+                    <div class="review-author-info">
+                        <h4>Kisipaw</h4>
+                        <p>5 reviews - 3 photos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">I absolutely loved my meal here, it is a hidden gem. Food was absolutely amazing and we sat right next to the kitchen in the action, a real family atmosphere and they make you feel really welcome. Food was a million percent authentic and was so tasty. Very very well priced too.</p>
+                <div class="review-author">
+                    <div class="review-avatar">G</div>
+                    <div class="review-author-info">
+                        <h4>Google Reviewer</h4>
+                        <p>Verified Diner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO / CONTACT SECTION -->
+    <section class="info" id="contact">
+        <div class="section-header reveal">
+            <span class="section-label">Visit Us</span>
+            <h2 class="section-title" style="color:#fff">Find Seoul Kimchi</h2>
+            <p class="section-desc" style="color:rgba(255,255,255,0.6)">We are waiting to welcome you with open arms and a warm bowl of kimchi.</p>
+        </div>
+        <div class="info-grid reveal">
+            <div class="info-card">
+                <h3><i class="fas fa-info-circle"></i> Contact & Location</h3>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>275 Upper Brook Street<br>Manchester M13 0HR<br>United Kingdom</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>07745 527603</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>seoulkimchi@gmail.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h4>Social</h4>
+                        <p>facebook.com/seoulkimchimanchester</p>
+                    </div>
+                </div>
+                <div class="info-social">
+                    <a href="https://www.facebook.com/seoulkimchimanchester" target="_blank" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://maps.app.goo.gl/r7HPiDhYE2kwdvqZ8" target="_blank" class="social-btn"><i class="fas fa-map-marked-alt"></i></a>
+                    <a href="mailto:seoulkimchi@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+                    <a href="tel:07745527603" class="social-btn"><i class="fas fa-phone"></i></a>
+                </div>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-clock"></i> Opening Hours</h3>
+                <div class="hours-grid">
+                    <div class="hour-row">
+                        <span>Monday - Saturday Lunch</span>
+                        <span>12:00 PM - 3:00 PM</span>
+                    </div>
+                    <div class="hour-row">
+                        <span>Monday - Saturday Dinner</span>
+                        <span>5:00 PM - 9:00 PM</span>
+                    </div>
+                    <div class="hour-row">
+                        <span>Sunday</span>
+                        <span style="color:#e94560">Closed</span>
+                    </div>
+                    <div class="hour-row">
+                        <span>Last Order Lunch</span>
+                        <span>2:30 PM</span>
+                    </div>
+                    <div class="hour-row">
+                        <span>Last Order Dinner</span>
+                        <span>8:30 PM</span>
+                    </div>
+                </div>
+                <div class="info-item" style="margin-top:1.5rem">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <h4>House Keeping</h4>
+                        <p>Filtered tap water & cold barley tea available. Condiments at the front book shelf. BYOB corkage: £2.00 per person. Plastic containers: £0.40 each.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <h4>Gluten Free</h4>
+                        <p>We can accommodate gluten-free requests. Please include soy sauce and tofu in your request for easier preparation.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <h4>Allergies</h4>
+                        <p>Please let us know of any allergies. Allergen matrix can be provided upon request.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">Seoul <span>Kimchi</span></div>
+        <p>275 Upper Brook Street, Manchester M13 0HR, United Kingdom</p>
+        <p>Tel: 07745 527603 | Email: seoulkimchi@gmail.com</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p style="margin-top:1.5rem; font-size:0.8rem; color:rgba(255,255,255,0.3)">Seoul Kimchi - Authentic Korean Restaurant Manchester. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Menu filter
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const tabs = document.querySelectorAll('.menu-tab');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'flex';
+                    item.style.animation = 'fadeInUp 0.5s ease forwards';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'rgba(26,26,46,0.98)';
+            navLinks.style.padding = '2rem';
+            navLinks.style.gap = '1.5rem';
+        }
+    </script>
+</body>
+</html>
